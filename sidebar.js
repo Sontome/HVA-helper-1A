@@ -8,9 +8,15 @@ root.innerHTML=`<style>
 section{width:min(370px,calc(100vw - 12px));max-width:calc(100vw - 12px)}section.wide{width:calc(100vw - 12px)}header{flex-wrap:wrap}fieldset{min-width:0}input,select,textarea{max-width:100%;min-width:0}.row{flex-wrap:wrap}.row>*{flex:1 1 120px;min-width:0}#settings{max-width:760px}#hold{display:flex;flex-wrap:wrap;gap:12px;min-width:0}#hold>b,#step{flex:1 0 100%}#route{flex:1 1 260px;min-width:0}#availability{flex:3 1 680px;min-width:0}#passenger{flex:1 1 100%;min-width:0}#passenger-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}table{table-layout:fixed}th,td{overflow-wrap:anywhere}th:first-child{width:26%}th:nth-child(2){width:22%}.class-list{display:flex;flex-wrap:wrap;gap:5px}.class{margin:0;white-space:nowrap;line-height:1.4;border:1px solid #b9c0c8;border-radius:6px;font:inherit;padding:6px 9px}.class.waitlist{background:#e5e7eb;color:#4b5563}.class.available{background:#e3f5e9;color:#166534;border-color:#83c99b;display:inline-flex;align-items:center;gap:5px}.class.closed{background:#fafafa;color:#8c939c;border-style:dashed}.class.waitlist[aria-pressed=true]{background:#d0d5dc;color:#202b39;outline:2px solid #1765a9;outline-offset:1px}.class:disabled{opacity:.7}.wide #controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}.wide #hold{grid-column:1/-1}.wide #close{grid-column:1/-1;max-width:360px}#controls>label{min-width:0}.legend{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.legend span{padding:3px 7px;border-radius:4px}.legend .gray{background:#e5e7eb;color:#4b5563}.legend .green{background:#e3f5e9;color:#166534}@media(max-width:760px){.wide #controls{display:block}#hold{gap:8px}#route,#availability{flex:1 1 100%}th:first-child{width:27%}th:nth-child(2){width:25%}section{padding:10px}.class{padding:5px 6px}}button:focus-visible{outline:2px solid #1765a9;outline-offset:2px}
 section,section.wide{width:100%;max-width:none;height:100%;max-height:none;border-radius:0;pointer-events:auto;overscroll-behavior:contain;overflow:auto}#expand{pointer-events:auto;position:absolute;left:0;top:60px}section.wide #controls{grid-template-columns:repeat(3,minmax(0,1fr))}tr.option-start td{border-top:2px solid #aabdd0}tr.connection td{border-top:1px dashed #e0e7ee}tr[data-connected=true] td{border-bottom:0;background:#f8fafc}tr.connection td:first-child{padding-left:18px}.class.available[aria-pressed=true]{background:#b9e7ca;outline:2px solid #1765a9;outline-offset:1px}dialog#passenger{border:1px solid #9eb3c8;border-radius:12px;width:min(900px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);margin:auto;padding:20px;overflow:auto;background:#fff;color:#24364b;box-shadow:0 16px 60px #10213855;pointer-events:auto;font:13px/1.5 system-ui}dialog::backdrop{background:#10213866}#passenger-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}.passenger-card{border:1px solid #cad7e4;border-radius:8px;padding:12px;margin-top:12px}.infant-card{border-left:3px solid #89b8e2;background:#f3f8fc;padding:10px;margin-top:12px}.icon-button{width:auto;min-width:36px;padding:6px 10px;font-size:18px}.card-header{display:flex;align-items:center;gap:8px}.card-header b{flex:1}.card-header button{margin:0}.direction-start td{border-top:4px solid #326a9e!important}#passenger-error{color:#a52735}#toast{pointer-events:auto;position:fixed;right:16px;bottom:16px;max-width:min(520px,calc(100vw - 32px));padding:16px;background:#e4f5eb;color:#14532d;border:1px solid #69ae81;border-radius:10px;box-shadow:0 4px 24px #10213833;font:14px/1.6 system-ui;display:flex;align-items:start;gap:12px}#toast.warning{background:#fff4dc;color:#76530b;border-color:#d4b36b}#toast button{width:auto;margin:0;padding:2px 7px}#passenger form{margin:0}</style><button id="expand" aria-label="Mở Tool Helper 1A">❯</button><section id="panel" hidden><header><h3>Tool Helper 1A</h3><button id="gear" title="Cài đặt" aria-label="Cài đặt">⚙</button><button id="minimize" aria-label="Ẩn thanh công cụ">❮</button></header>
 <div id="panel-content"><div id="settings" class="box" hidden><b>Cài đặt giữ vé</b><small>Lưu trong Chrome của bạn. Mẫu lệnh cần đúng cấu hình Altea đang dùng.</small><div id="setting-fields"></div><button id="save">Lưu cài đặt</button><small id="saved"></small></div>
-<fieldset id="controls"><label id="module-label">Module<select id="modules"><option value="">Chọn module</option><option value="hold" selected>Giữ vé chờ</option></select></label>
+<fieldset id="controls"><label id="module-label">Module<select id="modules"><option value="">Chọn module</option><option value="hold" selected>Giữ vé chờ</option><option value="change">Đổi vé (trace)</option></select></label>
 <div id="hold" class="box"><b>Giữ vé chờ</b><small id="step"></small><fieldset id="route" disabled><div class="row"><label>Nơi đi<select id="origin"><option value="">Chọn nơi đi</option></select></label><label>Nơi đến<select id="destination"><option value="">Chọn nơi đến</option></select></label></div><div class="row"><label>Ngày đi<input id="departure" type="date"></label><label>Ngày về (tùy chọn)<input id="return-date" type="date"></label></div><small id="route-note">Chọn chặng/ngày để tạo code, hoặc nhập code trực tiếp bên dưới. Bỏ trống ngày về để tìm một chiều.</small><label>Code giữ vé<textarea id="code" rows="3" placeholder="anvn20novicnhan hoặc anvn20novicnhan*23novhanicn"></textarea></label><button id="search">Chạy code</button></fieldset>
 <div id="availability" hidden><small id="caption"></small><div class="legend"><span class="gray">Waitlist · bấm chọn</span><span class="green">Hạng thấp nhất còn chỗ · bấm chọn</span></div><table><thead><tr><th>Chuyến / chặng</th><th>Giờ đi → đến</th><th>Hạng / số ghế</th></tr></thead><tbody id="flights"></tbody></table><small id="empty" hidden>Không có chuyến bay trong phản hồi.</small><small id="selection-status"></small><button id="hold-button" disabled>Giữ</button></div>
+</div>
+<div id="change" class="box" hidden><b>Đổi vé theo trace</b>
+<div class="row"><label>Mã trace<input id="trace-code" maxlength="12" autocomplete="off" spellcheck="false" placeholder="VD: YSN6M5M7"></label></div><button id="trace-find">Tra cứu</button><button id="trace-key" type="button" class="secondary">Cài đặt key nhân viên</button>
+<div id="trace-info" hidden><dl id="trace-summary"></dl><small id="trace-timer"></small><button id="trace-run">Chạy đổi vé</button><small>Chạy: IG → mở PNR → xóa chặng cũ → tìm chuyến → SS → FXQ → so giá, rồi dừng để bạn xem lại. Chưa lưu (ER) gì.</small></div>
+<div id="trace-review" hidden><b>Xem lại trước khi đổi</b><div class="row"><div><small>Hành trình cũ</small><ul id="trace-old"></ul></div><div><small>Hành trình mới (PNR sau SS)</small><ul id="trace-new"></ul></div></div>
+<table id="trace-prices"><thead><tr><th>Khoản</th><th>Giá lúc check (server)</th><th>Giá thực tế</th><th>Chênh lệch</th></tr></thead><tbody></tbody></table><small id="trace-price-note"></small><small>Nút xác nhận đổi vé sẽ bổ sung sau. Hủy chỉ gửi IG (bỏ mọi thay đổi chưa lưu); trace vẫn mở để chạy lại nếu còn hạn.</small><button id="trace-cancel" class="danger">Hủy (IG)</button></div>
 </div></fieldset>
 </div><footer id="panel-footer"><small id="status">Sẵn sàng.</small><fieldset id="session-controls"><label>Session đang dùng<select id="sessions"><option value="">Chưa có session</option></select></label><button id="refresh">↻ Nhận diện lại session hiện tại</button></fieldset><details><summary>Phản hồi máy chủ / nhật ký lệnh</summary><pre id="result"></pre></details></footer></section>
 <dialog id="passenger" aria-labelledby="passenger-title"><form id="passenger-form"><header><h3 id="passenger-title">Thông tin hành khách</h3><button id="close-passenger" type="button" aria-label="Đóng form">✕</button></header><fieldset id="passenger-fields"><label>Type<select id="booking-type"><option>ADT</option><option selected>VFR</option><option>STU</option></select></label><div id="passenger-list"></div><button id="add-passenger" type="button" class="icon-button" title="Thêm hành khách" aria-label="Thêm hành khách">＋</button><small id="passenger-count"></small><small id="passenger-error" role="alert"></small><small id="passenger-progress" role="status" aria-live="polite"></small><button id="confirm" type="submit">Giữ vé</button></fieldset></form></dialog>
@@ -47,6 +53,16 @@ motionStyle.textContent=`
   @keyframes helper-fade-in{from{opacity:0}to{opacity:1}}
   @keyframes helper-fade-out{from{opacity:1}to{opacity:0}}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  #change{max-width:760px}
+  button.secondary{background:#fff;color:#2368ac;border-color:#2368ac}
+  #trace-summary{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;margin:10px 0 0}
+  #trace-summary dt{color:#566b80}#trace-summary dd{margin:0;overflow-wrap:anywhere}
+  #trace-review ul{margin:4px 0;padding-left:18px;font-family:ui-monospace,monospace;font-size:12px}
+  #trace-review li.removed{text-decoration:line-through;color:#8c3341}
+  #trace-review li.added{color:#166534;font-weight:600}
+  #trace-prices td.changed,#trace-price-note.changed,#trace-timer.changed{color:#a52735;font-weight:600}
+  #trace-prices th:first-child{width:auto}
+  #change:not([hidden]),#trace-info:not([hidden]),#trace-review:not([hidden]){animation:helper-content-in 180ms ease-out}
   @media(max-width:600px){#panel-footer{max-height:44%}#session-controls{gap:4px}#session-controls>button{width:100%}}
 `;
 root.appendChild(motionStyle);
@@ -116,8 +132,12 @@ function clear(){selected.clear();rows=[];$('panel').classList.remove('wide');$(
 async function action(fn){if(busy)return;lock(true);try{await fn();}catch(e){status(e.message);log('DỪNG: '+e.message);if($('passenger').open){$('passenger-error').textContent=e.message;$('passenger-progress').textContent='';}}finally{lock(false);}}
 function sync(){window.postMessage({channel:'altea-sidebar-v1',from:'sidebar',type:'sync'},location.origin);}
 $('refresh').onclick=sync;
-$('modules').onchange=()=>{$('hold').hidden=$('modules').value!=='hold';$('route').disabled=!session;if(!session)sync();};
-$('sessions').onchange=()=>{clear();session=$('sessions').value||null;bookingState='idle';$('route').disabled=!session;};
+let changeState='idle';// idle | loaded | running | review | closed
+$('modules').onchange=()=>{
+  if(changeState==='review'&&$('modules').value!=='change'){$('modules').value='change';status('Đang chờ xem lại đổi vé. Bấm Hủy (IG) trước khi chuyển module.');return;}
+  $('hold').hidden=$('modules').value!=='hold';$('change').hidden=$('modules').value!=='change';$('route').disabled=!session;if(!session)sync();
+};
+$('sessions').onchange=()=>{if(changeState==='review'){$('sessions').value=session||'';status('Đang chờ xem lại đổi vé. Bấm Hủy (IG) trước khi đổi session.');return;}clear();session=$('sessions').value||null;bookingState='idle';$('route').disabled=!session;};
 const airports={
   'Hàn Quốc':[['ICN','Seoul Incheon'],['GMP','Seoul Gimpo'],['PUS','Busan'],['CJU','Jeju']],
   'Việt Nam':[['HAN','Hà Nội'],['SGN','TP. Hồ Chí Minh'],['DAD','Đà Nẵng'],['CXR','Cam Ranh'],['PQC','Phú Quốc'],['HPH','Hải Phòng'],['HUI','Huế'],['VII','Vinh'],['DLI','Đà Lạt'],['VCA','Cần Thơ']]
@@ -233,6 +253,103 @@ $('passenger-form').addEventListener('submit',event=>{
     }catch(error){warning='PNR đã tạo; lỗi gửi API: '+error.message;log(warning);}
     collapse();toast(success+(warning?' · '+warning:''),Boolean(warning));
   });
+});
+// ===== Đổi vé theo trace_code =====
+const T=ToolHelperTrace;
+let trace=null,traceTimer=null;
+async function traceCall(type,code,extra={}){
+  const reply=await chrome.runtime.sendMessage({type,code,...extra});
+  if(!reply)throw new Error('Không nhận được phản hồi từ tiện ích. Tải lại trang Altea rồi thử lại.');
+  if(reply.error)throw Object.assign(new Error(reply.error),{status:reply.status});
+  return reply.data;
+}
+const traceApi=code=>({
+  buildSS:text=>traceCall('trace-build-ss',code,{text}),
+  buildFXQ:text=>traceCall('trace-build-fxq',code,{text}),
+  comparePrice:prices=>traceCall('trace-compare',code,{prices})
+});
+async function traceRun(cmd){const {text}=await command(cmd);if(typeof text!=='string')throw new Error('Lệnh không có phản hồi dạng text từ Altea.');return text;}
+const actionDeadline=()=>trace?Date.parse(trace.info.expires_at)+5*60000:0;
+function mmss(ms){if(ms<=0)return 'hết hạn';const s=Math.floor(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
+function tickTrace(){
+  if(!trace)return;
+  const now=Date.now(),lookup=Date.parse(trace.info.expires_at)-now,act=actionDeadline()-now;
+  $('trace-timer').textContent=`Hạn tra cứu: ${mmss(lookup)} · Hạn thao tác: ${mmss(act)}`;
+  $('trace-timer').classList.toggle('changed',act<=2*60000);
+  if(act<=0&&changeState==='loaded'){$('trace-run').disabled=true;status('Trace đã quá hạn thao tác. Cần check giá lại.');}
+}
+function stopTraceTimer(){clearInterval(traceTimer);traceTimer=null;}
+function resetChange(){stopTraceTimer();trace=null;changeState='idle';$('trace-info').hidden=true;$('trace-review').hidden=true;$('trace-run').disabled=false;$('trace-summary').replaceChildren();}
+const money=(value,currency)=>typeof value==='number'?`${value.toLocaleString('vi-VN')} ${currency||''}`.trim():'—';
+function renderTraceInfo(){
+  const {info,agent,data}=trace;
+  const names=(data.namelist||[]).map(name=>String(name).replace(/\s+(ADT|CHD|INF)\s*$/,'').trim()).join(', ');
+  const rows=[
+    ['Mã trace',info.trace_code],['Nhân viên',agent?[agent.code,agent.full_name].filter(Boolean).join(' · '):'—'],
+    ['PNR',data.pnr],['Khách',names||'—'],['Tuyến',info.route],
+    ['Ngày bay',[info.depdate,info.arrdate].filter(Boolean).join(' / ')],['Số khách',String(info.pax_count??'—')],
+    ['Chặng sẽ xóa',String(data.seg_del??'—')],['Giá dự kiến',money(info.expected_price?.total_new,info.expected_price?.currency)]
+  ];
+  const list=$('trace-summary');list.replaceChildren();
+  for(const [label,value]of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value||'—';list.append(dt,dd);}
+  $('trace-review').hidden=true;$('trace-run').disabled=false;reveal($('trace-info'));
+  stopTraceTimer();tickTrace();traceTimer=setInterval(tickTrace,1000);
+}
+function renderSegments(id,segments,flag){
+  const list=$(id);list.replaceChildren();
+  for(const s of segments){const li=document.createElement('li');li.textContent=`${s.no}. ${s.flight} ${s.bookingClass} ${s.date} ${s.from}-${s.to} ${s.departure}-${s.arrival} ${s.status}`;if(s[flag])li.className=flag;list.appendChild(li);}
+  if(!segments.length){const li=document.createElement('li');li.textContent='Không đọc được chặng bay từ phản hồi PNR (xem nhật ký lệnh).';list.appendChild(li);}
+}
+function renderReview(){
+  const {compare,ss,oldSegments,newSegments}=trace.review,currency=trace.info.expected_price?.currency||'KRW';
+  renderSegments('trace-old',oldSegments,'removed');renderSegments('trace-new',newSegments,'added');
+  const body=$('trace-prices').querySelector('tbody');body.replaceChildren();
+  for(const [key,label]of [['penalty_total','Phí đổi'],['GRD_TOTAL','Chênh lệch giá vé'],['total_new','Tổng phải thu']]){
+    const tr=document.createElement('tr'),diff=compare.diff?.[key];
+    for(const [value,isDiff]of [[label],[money(compare.expected_price?.[key],currency)],[money(compare.current_price?.[key],currency)],[money(diff,currency),true]]){const td=document.createElement('td');td.textContent=value;if(isDiff&&diff)td.className='changed';tr.appendChild(td);}
+    body.appendChild(tr);
+  }
+  const notes=[compare.changed?'Giá thực tế KHÁC giá lúc check.':'Giá thực tế khớp giá lúc check.'];
+  if(ss?.same_as_check===false)notes.push(`Hạng chọn lại khác lúc check (${ss.ss_command}).`);
+  $('trace-price-note').textContent=notes.join(' ');$('trace-price-note').classList.toggle('changed',compare.changed||ss?.same_as_check===false);
+  reveal($('trace-review'));
+}
+$('trace-key').onclick=()=>{chrome.runtime.sendMessage({type:'open-options'}).catch(()=>{});};
+$('trace-code').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();$('trace-find').click();}});
+$('trace-find').onclick=()=>action(async()=>{
+  if(['running','review'].includes(changeState))throw new Error('Đang xử lý một trace. Bấm Hủy (IG) trước khi tra mã khác.');
+  const code=T.normalizeCode($('trace-code').value);
+  resetChange();status('Đang tra cứu trace…');
+  const result=await traceCall('trace-lookup',code);
+  T.checkSteps(result.data);
+  trace={code,info:result.info,agent:result.agent,data:result.data};changeState='loaded';$('trace-code').value=code;
+  renderTraceInfo();status('Đã tra cứu. Kiểm tra thông tin rồi bấm Chạy đổi vé.');
+});
+$('trace-run').onclick=()=>action(async()=>{
+  if(changeState!=='loaded'||!trace)throw new Error('Tra cứu trace trước khi chạy.');
+  if(!session||$('sessions').value!==session)throw new Error('Chưa nhận diện được session hiện tại.');
+  if(actionDeadline()<=Date.now())throw new Error('Trace đã quá hạn thao tác. Cần check giá lại.');
+  changeState='running';trace.session=session;$('result').textContent='';
+  try{
+    trace.review=await T.runChange({data:trace.data,run:traceRun,api:traceApi(trace.code),onStep:step=>status(`Bước ${step.step}/7: ${step.note||step.type}…`)});
+  }catch(error){
+    // Không báo /use failed: giữ trace để chạy lại nếu còn hạn. Trace hết hạn / đã dùng (410) thì đóng hẳn.
+    const ig=error.ignored?'Đã IG':'IG chưa xác nhận được, kiểm tra PNR trên Altea';
+    if(error.status===410){resetChange();changeState='closed';throw new Error(`${error.message} · ${ig}.`);}
+    changeState='loaded';$('trace-run').disabled=actionDeadline()<=Date.now();
+    throw new Error(`${error.message} · ${ig}. Có thể bấm Chạy đổi vé để thử lại nếu còn hạn thao tác.`);
+  }
+  changeState='review';$('trace-run').disabled=true;renderReview();
+  status('Đã so giá. Xem lại hành trình và giá. Chưa lưu (ER) gì.');
+});
+$('trace-cancel').onclick=()=>action(async()=>{
+  if(changeState!=='review'||!trace)throw new Error('Không có lượt đổi vé đang chờ xem lại.');
+  if(session!==trace.session||$('sessions').value!==session)throw new Error('Session đã thay đổi. Hãy IG thủ công trên session đã chạy đổi vé.');
+  status('Đang gửi IG…');
+  await T.cancelChange({run:traceRun});
+  // Chỉ IG, không đóng trace trên server: vẫn chạy lại được nếu còn hạn thao tác.
+  changeState='loaded';trace.review=null;dismiss($('trace-review'));$('trace-run').disabled=actionDeadline()<=Date.now();
+  status('Đã IG, PNR giữ nguyên như trước khi đổi. Có thể bấm Chạy đổi vé để chạy lại nếu còn hạn.');
 });
 collapse();
 window.addEventListener('message',event=>{const m=event.data;if(event.source!==window||event.origin!==location.origin||m?.channel!=='altea-sidebar-v1'||m.from!=='bridge')return;

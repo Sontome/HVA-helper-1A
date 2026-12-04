@@ -1,0 +1,45 @@
+# CLAUDE.md — Tool Helper 1A (Chrome extension)
+
+## Quy tắc bắt buộc
+
+1. **API server nằm ở repo khác** (`Sontome/API_Fly`, FastAPI). Trong repo này **không sửa,
+   không tạo code server**. Mọi hiểu biết về API trace đổi vé chỉ lấy từ
+   `docs/CHANGE_PNR_TRACE_API.md` (và mẫu `docs/change_pnr_trace_client.js`).
+   Thấy API thiếu/sai thì ghi lại để người dùng chuyển sang repo `API_Fly`, không tự đoán thêm endpoint.
+2. **Mọi lần push lên `main` phải hỏi người dùng trước** và chờ đồng ý rõ ràng cho đúng lần push đó.
+   Lý do: `install.ps1` cài/cập nhật extension cho nhân viên trực tiếp từ nhánh `main`,
+   nên push lên `main` = phát hành.
+3. Extension có hai luồng nghiệp vụ tách riêng, người dùng chọn ở ô "Module" trong sidebar:
+   **Giữ vé** (đã có) và **Đổi vé** (theo trace_code). Sửa luồng này không được làm hỏng luồng kia.
+
+## Cấu trúc
+
+- Manifest V3, JS thuần, không build, không npm. Mỗi file logic dùng dạng
+  `(() => { ...; if (module) module.exports = api; else globalThis.ToolHelperX = api; })()`
+  để vừa chạy trong Chrome vừa `require` được trong test Node.
+- `bridge.js` (world MAIN): nhận diện session Altea, gửi lệnh cryptic qua endpoint nội bộ của Altea.
+- `sidebar.js` (isolated world, shadow DOM đóng): UI; giao tiếp với bridge qua `window.postMessage`
+  kênh `altea-sidebar-v1` (hàm `rpc`/`command`).
+- `availability.js`, `booking.js`: logic thuần của luồng giữ vé (có test).
+- `background.js` + `notification.js`: service worker, gọi API `apilive.hanvietair.com` sau khi giữ vé.
+- Test: `node <file>.test.js` (dùng `node:assert`, không framework).
+
+## Luồng đổi vé (đã làm)
+
+- `trace.js`: logic thuần (kiểm tra mã/bước replay, phân trang MD, `runChange`, `cancelChange`). Test: `trace.test.js`.
+- `trace-api.js`: gọi `https://apilive.hanvietair.com/change-pnr/trace/...` + giải mã, chạy trong background.
+- `options.html/js`: nhân viên dán key `cpk_...` (`chrome.storage.local.agentKey`).
+- Quyết định của người dùng (2026-12-04): chạy đến bước so giá rồi **dừng ở màn xem lại**
+  (hành trình cũ → mới, giá server lúc check, giá thực tế). Nút **Xác nhận chưa làm**;
+  nút **Hủy** chỉ gửi `IG` (không gọi `/use`). Không gọi `/use success` khi chưa có bước commit thật.
+- Quyết định của người dùng (2026-12-04): lỗi giữa chừng **chỉ gửi `IG`, không gọi `/use failed`**
+  (lỗi có thể do web/mạng gián đoạn). Trace giữ nguyên, nhân viên chạy lại cùng mã nếu còn hạn.
+  Điều này khác mã giả trong `docs/` — làm theo quyết định của người dùng.
+
+## Lưu ý khi làm luồng đổi vé
+
+- Mẫu client trong `docs/` dùng `export` (ES module) — phải chuyển sang dạng script như trên.
+- Gọi API trace và giữ key nhân viên (`X-Agent-Key`) ở background; không hard-code key,
+  không ghi dữ liệu đã giải mã (PNR, tên khách) vào `chrome.storage`, không `console.log` chúng.
+- Không chạy lệnh đổi vé thật (`commit`) trước khi so giá xong và (nếu giá đổi) nhân viên xác nhận.
+- Lỗi giữa chừng: chỉ gửi `IG` (xem quyết định ở trên).

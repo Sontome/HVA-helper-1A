@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tool Helper 1A — Key nhân viên</title>
+<style>
+  body{font:14px/1.5 system-ui;color:#24364b;max-width:560px;margin:40px auto;padding:0 16px}
+  h1{font-size:20px}
+  label{display:block;margin-top:12px}
+  input,button{font:inherit;width:100%;padding:8px;margin-top:6px;border:1px solid #58708b;border-radius:6px;box-sizing:border-box}
+  button{background:#2368ac;color:#fff;cursor:pointer}
+  button.secondary{background:#fff;color:#8c3341;border-color:#8c3341}
+  small{display:block;color:#566b80;margin-top:8px}
+  #status{min-height:1.5em}
+</style>
+</head>
+<body>
+<h1>Key nhân viên đổi vé</h1>
+<p>Key do admin cấp (dạng <code>cpk_…</code>), dùng cho chức năng <b>Đổi vé (trace)</b>.
+Key chỉ lưu trong Chrome trên máy này. Không chia sẻ key cho người khác: mọi thao tác đổi vé được ghi nhận theo key.</p>
+<form id="form">
+  <label>Key nhân viên<input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="cpk_..."></label>
+  <button type="submit">Lưu key</button>
+</form>
+<button id="remove" type="button" class="secondary">Xóa key khỏi máy này</button>
+<small id="status" role="status"></small>
+<script src="options.js"></script>
+</body>
+</html>
