@@ -137,8 +137,10 @@
       const text=await run(cmd);
       if(!successful(text))throw new Error(`Lệnh ${cmd} phản hồi lỗi. Kiểm tra PNR trên Altea; chưa báo hoàn tất đổi vé.`);
       if(cmd==='ER'){
+        // ER chỉ tính là đã lưu khi phản hồi hiện lại PNR (dòng RP/... <PNR>). Cảnh báo (cần ER lần 2) không có dòng này.
         const saved=booking().locator(text);
-        if(saved&&saved!==pnr)throw new Error(`ER trả về PNR ${saved}, khác PNR của trace. Kiểm tra trên Altea; chưa báo hoàn tất.`);
+        if(!saved)throw new Error('ER chưa xác nhận đã lưu PNR (có thể là cảnh báo, cần xử lý trên Altea). Chưa báo hoàn tất đổi vé.');
+        if(saved!==pnr)throw new Error(`ER trả về PNR ${saved}, khác PNR của trace. Kiểm tra trên Altea; chưa báo hoàn tất.`);
       }
     }
   }

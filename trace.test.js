@@ -85,6 +85,7 @@ function fake(responses={}){
   {const sent=[];await T.commitChange({pnr:'ABC123',run:async c=>{sent.push(c);return c==='ER'?'RP/SELK1394Z/SELK1394Z            AA/SU   4DEC26/1000Z   ABC123':'OK';}});assert.deepEqual(sent,['RF HVA','ER']);}
   {const sent=[];await assert.rejects(()=>T.commitChange({pnr:'ABC123',run:async c=>{sent.push(c);return c==='RF HVA'?'INVALID FORMAT':'OK';}}),/RF HVA/);assert.deepEqual(sent,['RF HVA']);}
   await assert.rejects(()=>T.commitChange({pnr:'ABC123',run:async c=>c==='ER'?'SIMULTANEOUS CHANGES TO PNR':'OK'}),/ER/);
+  await assert.rejects(()=>T.commitChange({pnr:'ABC123',run:async c=>c==='ER'?'WARNING: CHECK TICKETING DATE':'OK'}),/chưa xác nhận/);
   await assert.rejects(()=>T.commitChange({pnr:'ABC123',run:async c=>c==='ER'?'RP/SELK1394Z/SELK1394Z            AA/SU   4DEC26/1000Z   XYZ999':'OK'}),/XYZ999/);
 
   // Giải mã payload (mã hóa giả lập đúng như server mô tả)

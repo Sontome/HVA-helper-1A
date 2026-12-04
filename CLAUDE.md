@@ -36,7 +36,7 @@
   tới so giá và **giá thực tế khớp giá server** (`changed=false`, diff = 0) và còn hạn thao tác.
   Bấm → hộp thoại "Chắc chắn đổi vé?" OK / Cancel. OK → gửi `RF HVA` rồi `ER` (cố định trong
   `trace.js` `COMMIT_COMMANDS`, không lấy `cmds` của bước 8 từ server) → nếu cả hai OK mới gọi
-  `/use success`. ER lỗi thì không gọi `/use`, quay lại màn xem lại. ER xong mà `/use` lỗi thì nút
+  `/use success`. ER chỉ tính là đã lưu khi phản hồi có dòng `RP/... <PNR>` khớp trace (cảnh báo cần ER lần 2 = chưa lưu). ER lỗi thì không gọi `/use`, quay lại màn xem lại. ER xong mà `/use` lỗi thì nút
   đổi thành "Gửi lại báo hoàn tất" (chỉ gọi lại `/use`, không gửi lại ER).
 - Quyết định của người dùng (2026-12-04): lỗi giữa chừng **chỉ gửi `IG`, không gọi `/use failed`**
   (lỗi có thể do web/mạng gián đoạn). Trace giữ nguyên, nhân viên chạy lại cùng mã nếu còn hạn.
