@@ -26,13 +26,18 @@
 
 ## Luồng đổi vé (đã làm)
 
-- `trace.js`: logic thuần (kiểm tra mã/bước replay, phân trang MD, `runChange`, `cancelChange`). Test: `trace.test.js`.
+- `trace.js`: logic thuần (kiểm tra mã/bước replay, phân trang MD, `runChange`, `cancelChange`, `canConfirm`, `commitChange`). Test: `trace.test.js`.
 - `trace-api.js`: gọi `https://apilive.hanvietair.com/change-pnr/trace/...` + giải mã, chạy trong background.
 - `options.html/js`: nhân viên dán key `cpk_...` (`chrome.storage.local.agentKey`). Nút mở trang này và nút
   "Xóa key cũ" nằm trong khung ⚙ của sidebar; sidebar chỉ hỏi background "có key không", không đọc giá trị key.
 - Quyết định của người dùng (2026-12-04): chạy đến bước so giá rồi **dừng ở màn xem lại**
-  (hành trình cũ → mới, giá server lúc check, giá thực tế). Nút **Xác nhận chưa làm**;
-  nút **Hủy** chỉ gửi `IG` (không gọi `/use`). Không gọi `/use success` khi chưa có bước commit thật.
+  (hành trình cũ → mới, giá server lúc check, giá thực tế). Nút **Hủy** chỉ gửi `IG` (không gọi `/use`).
+- Quyết định của người dùng (2026-12-04): nút **Xác nhận** cạnh nút Hủy, chỉ bật khi đã chạy xong
+  tới so giá và **giá thực tế khớp giá server** (`changed=false`, diff = 0) và còn hạn thao tác.
+  Bấm → hộp thoại "Chắc chắn đổi vé?" OK / Cancel. OK → gửi `RF HVA` rồi `ER` (cố định trong
+  `trace.js` `COMMIT_COMMANDS`, không lấy `cmds` của bước 8 từ server) → nếu cả hai OK mới gọi
+  `/use success`. ER lỗi thì không gọi `/use`, quay lại màn xem lại. ER xong mà `/use` lỗi thì nút
+  đổi thành "Gửi lại báo hoàn tất" (chỉ gọi lại `/use`, không gửi lại ER).
 - Quyết định của người dùng (2026-12-04): lỗi giữa chừng **chỉ gửi `IG`, không gọi `/use failed`**
   (lỗi có thể do web/mạng gián đoạn). Trace giữ nguyên, nhân viên chạy lại cùng mã nếu còn hạn.
   Điều này khác mã giả trong `docs/` — làm theo quyết định của người dùng.
@@ -42,5 +47,5 @@
 - Mẫu client trong `docs/` dùng `export` (ES module) — phải chuyển sang dạng script như trên.
 - Gọi API trace và giữ key nhân viên (`X-Agent-Key`) ở background; không hard-code key,
   không ghi dữ liệu đã giải mã (PNR, tên khách) vào `chrome.storage`, không `console.log` chúng.
-- Không chạy lệnh đổi vé thật (`commit`) trước khi so giá xong và (nếu giá đổi) nhân viên xác nhận.
+- Không gửi `ER` khi chưa so giá xong, giá chưa khớp, hoặc nhân viên chưa bấm OK.
 - Lỗi giữa chừng: chỉ gửi `IG` (xem quyết định ở trên).

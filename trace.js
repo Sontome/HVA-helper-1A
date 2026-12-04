@@ -120,6 +120,29 @@
     if(!successful(text))throw new Error('Lệnh IG chưa thành công. Kiểm tra PNR trên Altea rồi bấm Hủy lại.');
   }
 
-  const api={normalizeCode,checkSteps,runPaged,segments,segmentNumbers,runChange,cancelChange};
+  // Nút Xác nhận chỉ bật khi đã chạy hết các bước tới so giá và giá thực tế khớp giá server lúc check.
+  function canConfirm(review){
+    const c=review?.compare;
+    if(!c||c.changed!==false)return false;
+    const diff=c.diff||{};
+    return ['penalty_total','GRD_TOTAL','total_new'].every(key=>!diff[key]);
+  }
+
+  // Lưu đổi vé: RF HVA rồi ER (quyết định của người dùng 2026-12-04). Không IG sau ER.
+  // Ném lỗi nếu một lệnh phản hồi lỗi; khi đó KHÔNG được gọi /use success.
+  const COMMIT_COMMANDS=['RF HVA','ER'];
+  async function commitChange({run,pnr,onCommand=()=>{}}){
+    for(const cmd of COMMIT_COMMANDS){
+      onCommand(cmd);
+      const text=await run(cmd);
+      if(!successful(text))throw new Error(`Lệnh ${cmd} phản hồi lỗi. Kiểm tra PNR trên Altea; chưa báo hoàn tất đổi vé.`);
+      if(cmd==='ER'){
+        const saved=booking().locator(text);
+        if(saved&&saved!==pnr)throw new Error(`ER trả về PNR ${saved}, khác PNR của trace. Kiểm tra trên Altea; chưa báo hoàn tất.`);
+      }
+    }
+  }
+
+  const api={normalizeCode,checkSteps,runPaged,segments,segmentNumbers,runChange,cancelChange,canConfirm,commitChange,COMMIT_COMMANDS};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else globalThis.ToolHelperTrace=api;
 })();

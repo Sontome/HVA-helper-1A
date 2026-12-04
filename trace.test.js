@@ -76,6 +76,17 @@ function fake(responses={}){
   {const f=fake();await T.cancelChange({run:f.run});assert.deepEqual(f.sent,['IG']);assert(!f.calls.some(c=>c[0]==='use'));}
   {const f=fake();await assert.rejects(()=>T.cancelChange({run:async()=>'INVALID',}));}
 
+  // Nút Xác nhận: chỉ khi giá khớp
+  assert.equal(T.canConfirm({compare:{changed:false,diff:{penalty_total:0,GRD_TOTAL:0,total_new:0}}}),true);
+  assert.equal(T.canConfirm({compare:{changed:true,diff:{total_new:5000}}}),false);
+  assert.equal(T.canConfirm({compare:{changed:false,diff:{total_new:100}}}),false);
+  assert.equal(T.canConfirm(null),false);assert.equal(T.canConfirm({compare:{}}),false);
+  // Xác nhận: RF HVA rồi ER
+  {const sent=[];await T.commitChange({pnr:'ABC123',run:async c=>{sent.push(c);return c==='ER'?'RP/SELK1394Z/SELK1394Z            AA/SU   4DEC26/1000Z   ABC123':'OK';}});assert.deepEqual(sent,['RF HVA','ER']);}
+  {const sent=[];await assert.rejects(()=>T.commitChange({pnr:'ABC123',run:async c=>{sent.push(c);return c==='RF HVA'?'INVALID FORMAT':'OK';}}),/RF HVA/);assert.deepEqual(sent,['RF HVA']);}
+  await assert.rejects(()=>T.commitChange({pnr:'ABC123',run:async c=>c==='ER'?'SIMULTANEOUS CHANGES TO PNR':'OK'}),/ER/);
+  await assert.rejects(()=>T.commitChange({pnr:'ABC123',run:async c=>c==='ER'?'RP/SELK1394Z/SELK1394Z            AA/SU   4DEC26/1000Z   XYZ999':'OK'}),/XYZ999/);
+
   // Giải mã payload (mã hóa giả lập đúng như server mô tả)
   const key='cpk_test_key_123456',code='YSN6M5M7',enc=new TextEncoder(),subtle=crypto.subtle;
   const salt=enc.encode('change-pnr-trace/agent/v1'),iv=crypto.getRandomValues(new Uint8Array(12));
@@ -99,5 +110,5 @@ function fake(responses={}){
   await assert.rejects(()=>client.use(code,'done'));
   await assert.rejects(()=>client.buildSS(code,'x'.repeat(60001)),/60000/);
   assert.equal(requests.length,2);
-  console.log('PASS: trace code, replay step validation, MD paging, stop before commit, failure IG only (no /use), cancel IG only, decrypt, HTTP client (mock only)');
+  console.log('PASS: trace code, replay step validation, MD paging, stop before commit, failure IG only (no /use), cancel IG only, confirm gating, RF HVA + ER commit, decrypt, HTTP client (mock only)');
 })().catch(error=>{console.error(error);process.exitCode=1;});
