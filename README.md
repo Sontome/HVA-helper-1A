@@ -1,4 +1,4 @@
-# Tool Helper 1A — 0.13.0
+# Tool Helper 1A — 0.13.1
 
 ## Cập nhật
 
@@ -14,8 +14,8 @@ irm https://raw.githubusercontent.com/Sontome/HVA-helper-1A/main/install.ps1 | i
 
 ## Đổi vé theo trace (0.13.0)
 
-1. Lần đầu: bấm **Cài đặt key nhân viên** trong sidebar (hoặc chuột phải icon tiện ích → Tùy chọn), dán key `cpk_...` do admin cấp, bấm Lưu.
-2. Ở ô **Module**, chọn **Đổi vé (trace)**, nhập mã trace 8 ký tự, bấm **Tra cứu**.
+1. Lần đầu: bấm nút ⚙ góc trên bên phải → **Cài đặt key nhân viên**, dán key `cpk_...` do admin cấp, bấm Lưu. Nút **Xóa key cũ** cũng nằm ở đây.
+2. Bấm nút **Đổi vé** (cạnh nút **Giữ vé chờ**), nhập mã trace 8 ký tự, bấm **Tra cứu**.
 3. Kiểm tra thông tin và hạn thời gian, bấm **Chạy đổi vé**. Tiện ích chạy IG → mở PNR → xóa chặng cũ → tìm chuyến → SS → FXQ → so giá, rồi dừng. Chưa lưu (ER) gì.
 4. Màn **Xem lại**: hành trình cũ / mới, giá lúc check và giá thực tế. Hiện chỉ có nút **Hủy (IG)**: bỏ mọi thay đổi chưa lưu; trace vẫn mở, chạy lại được nếu còn hạn. Nút xác nhận đổi vé sẽ bổ sung sau.
 

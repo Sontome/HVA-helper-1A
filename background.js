@@ -38,5 +38,9 @@ function trace(message,sender,respond){
 chrome.runtime.onMessage.addListener((message,sender,respond)=>{
   if(message?.type==='booking-complete')return bookingComplete(message,sender,respond);
   if(Object.hasOwn(traceHandlers,message?.type))return trace(message,sender,respond);
-  if(message?.type==='open-options'&&validSender(sender))chrome.runtime.openOptionsPage();
+  if(!validSender(sender))return;
+  if(message?.type==='open-options')chrome.runtime.openOptionsPage();
+  // Sidebar chỉ được biết có key hay không và được xóa key; không bao giờ nhận giá trị key.
+  if(message?.type==='agent-key-status'){chrome.storage.local.get('agentKey').then(({agentKey})=>respond({hasKey:typeof agentKey==='string'&&agentKey.length>0}),error=>respond({error:error.message}));return true;}
+  if(message?.type==='agent-key-remove'){chrome.storage.local.remove('agentKey').then(()=>respond({ok:true}),error=>respond({error:error.message}));return true;}
 });

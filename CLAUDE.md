@@ -9,7 +9,7 @@
 2. **Mọi lần push lên `main` phải hỏi người dùng trước** và chờ đồng ý rõ ràng cho đúng lần push đó.
    Lý do: `install.ps1` cài/cập nhật extension cho nhân viên trực tiếp từ nhánh `main`,
    nên push lên `main` = phát hành.
-3. Extension có hai luồng nghiệp vụ tách riêng, người dùng chọn ở ô "Module" trong sidebar:
+3. Extension có hai luồng nghiệp vụ tách riêng, người dùng chọn bằng 2 nút riêng trong sidebar:
    **Giữ vé** (đã có) và **Đổi vé** (theo trace_code). Sửa luồng này không được làm hỏng luồng kia.
 
 ## Cấu trúc
@@ -28,7 +28,8 @@
 
 - `trace.js`: logic thuần (kiểm tra mã/bước replay, phân trang MD, `runChange`, `cancelChange`). Test: `trace.test.js`.
 - `trace-api.js`: gọi `https://apilive.hanvietair.com/change-pnr/trace/...` + giải mã, chạy trong background.
-- `options.html/js`: nhân viên dán key `cpk_...` (`chrome.storage.local.agentKey`).
+- `options.html/js`: nhân viên dán key `cpk_...` (`chrome.storage.local.agentKey`). Nút mở trang này và nút
+  "Xóa key cũ" nằm trong khung ⚙ của sidebar; sidebar chỉ hỏi background "có key không", không đọc giá trị key.
 - Quyết định của người dùng (2026-12-04): chạy đến bước so giá rồi **dừng ở màn xem lại**
   (hành trình cũ → mới, giá server lúc check, giá thực tế). Nút **Xác nhận chưa làm**;
   nút **Hủy** chỉ gửi `IG` (không gọi `/use`). Không gọi `/use success` khi chưa có bước commit thật.
