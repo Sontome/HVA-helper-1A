@@ -9,8 +9,8 @@
 2. **Mọi lần push lên `main` phải hỏi người dùng trước** và chờ đồng ý rõ ràng cho đúng lần push đó.
    Lý do: `install.ps1` cài/cập nhật extension cho nhân viên trực tiếp từ nhánh `main`,
    nên push lên `main` = phát hành.
-3. Extension có hai luồng nghiệp vụ tách riêng, người dùng chọn bằng 2 nút riêng trong sidebar:
-   **Giữ vé** (đã có) và **Đổi vé** (theo trace_code). Sửa luồng này không được làm hỏng luồng kia.
+3. Extension có ba luồng nghiệp vụ tách riêng, người dùng chọn bằng 3 nút riêng trong sidebar:
+   **Giữ vé chờ**, **Đổi vé** (theo trace_code) và **Check vé** (theo Google Sheet). Sửa luồng này không được làm hỏng luồng khác.
 
 ## Cấu trúc
 
@@ -49,3 +49,18 @@
   không ghi dữ liệu đã giải mã (PNR, tên khách) vào `chrome.storage`, không `console.log` chúng.
 - Không gửi `ER` khi chưa so giá xong, giá chưa khớp, hoặc nhân viên chưa bấm OK.
 - Lỗi giữa chừng: chỉ gửi `IG` (xem quyết định ở trên).
+
+## Luồng Check vé theo Google Sheet (0.15.0)
+
+- `sheetcheck.js`: logic thuần (`normalizeBatch`, `runPaged`, `runBatch`, `runLoop`). Test: `sheetcheck.test.js`
+  (test này chạy cả `docs/sheet-check-appscript.gs` với SpreadsheetApp giả lập).
+- `sheet-api.js`: gọi Web App Apps Script (POST text/plain, token trong body), chạy trong background.
+  Link Web App + token lưu `chrome.storage.local.sheetUrl/sheetToken`, nhập ở options; sidebar chỉ hỏi "đã cài chưa".
+- `docs/sheet-check-appscript.gs`: mã phía sheet do người dùng dán vào Apps Script (không phải server API_Fly).
+  Giao thức: `ping` / `next` (trả `{before, jobs:[{row,cmds}], remaining}`, đánh dấu cột B `PENDING|ts`) /
+  `submit` (`results` + `release`; chỉ ghi dòng còn PENDING).
+- Quyết định của người dùng (2026-12-09): chạy khi nhân viên bấm nút; trong lúc chạy khóa 2 module kia
+  (khung Check vé nằm ngoài `fieldset#controls` để nút Dừng vẫn bấm được); dùng session đang chọn;
+  chạy lệnh theo danh sách sheet gửi, không giới hạn loại lệnh (chỉ chặn lệnh rỗng/xuống dòng/quá dài);
+  xử lý theo lô (mặc định 50 dòng) để tránh quá quota sheet.
+- Lỗi phía Altea/bridge giữa lô: gửi phần đã xong + `release` dòng chưa chạy, rồi dừng.

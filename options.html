@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Tool Helper 1A — Key nhân viên</title>
+<title>Tool Helper 1A — Cài đặt</title>
 <style>
   body{font:14px/1.5 system-ui;color:#24364b;max-width:560px;margin:40px auto;padding:0 16px}
   h1{font-size:20px}
@@ -11,7 +11,9 @@
   button{background:#2368ac;color:#fff;cursor:pointer}
   button.secondary{background:#fff;color:#8c3341;border-color:#8c3341}
   small{display:block;color:#566b80;margin-top:8px}
-  #status{min-height:1.5em}
+  #status,#sheet-status{min-height:1.5em}
+  hr{margin:32px 0;border:0;border-top:1px solid #c9d5e2}
+  .row{display:flex;gap:8px}.row>*{flex:1}
 </style>
 </head>
 <body>
@@ -24,6 +26,19 @@ Key chỉ lưu trong Chrome trên máy này. Không chia sẻ key cho người k
 </form>
 <button id="remove" type="button" class="secondary">Xóa key khỏi máy này</button>
 <small id="status" role="status"></small>
+<hr>
+<h1>Check vé theo Google Sheet</h1>
+<p>Dán link Web App (Apps Script) của sheet và token. Token phải giống hệt giá trị <code>EXT_TOKEN</code>
+trong <i>Project Settings → Script properties</i> của Apps Script.</p>
+<form id="sheet-form">
+  <label>Link Web App<input id="sheet-url" type="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec"></label>
+  <label>Token<input id="sheet-token" type="password" autocomplete="off" spellcheck="false" placeholder="Để trống nếu giữ token cũ"></label>
+  <div class="row"><button id="sheet-generate" type="button" class="secondary">Tạo token ngẫu nhiên</button><button id="sheet-show" type="button" class="secondary">Hiện / ẩn token</button></div>
+  <button type="submit">Lưu cài đặt sheet</button>
+</form>
+<div class="row"><button id="sheet-ping" type="button" class="secondary">Thử kết nối</button><button id="sheet-remove" type="button" class="secondary">Xóa cài đặt sheet</button></div>
+<small id="sheet-status" role="status"></small>
+<script src="sheet-api.js"></script>
 <script src="options.js"></script>
 </body>
 </html>

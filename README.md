@@ -1,4 +1,4 @@
-# Tool Helper 1A — 0.14.0
+# Tool Helper 1A — 0.15.0
 
 ## Cập nhật
 
@@ -22,5 +22,20 @@ irm https://raw.githubusercontent.com/Sontome/HVA-helper-1A/main/install.ps1 | i
    - **Hủy (IG)**: bỏ mọi thay đổi chưa lưu; trace vẫn mở, chạy lại được nếu còn hạn.
 
 Lỗi giữa chừng: tiện ích tự gửi IG; trace vẫn mở, bấm Chạy đổi vé để thử lại nếu còn hạn. Trace phải xử lý trong 20 phút kể từ lúc check giá.
+
+## Check vé theo Google Sheet (0.15.0)
+
+Cài một lần (người quản lý sheet):
+1. Mở Apps Script của sheet, dán nội dung `docs/sheet-check-appscript.gs` (dùng lại `convert1ADate` / `parseSegments` cũ).
+2. Trong tiện ích: ⚙ → **Cài đặt Google Sheet** → **Tạo token ngẫu nhiên**, copy token.
+3. Apps Script → Project Settings → Script properties: thêm `EXT_TOKEN` = token vừa copy.
+4. Deploy → New deployment → Web app, Execute as **Me**, Who has access **Anyone**. Copy link `.../exec`.
+5. Dán link vào trang cài đặt tiện ích, bấm **Lưu cài đặt sheet**, rồi **Thử kết nối**.
+
+Mỗi máy nhân viên cần nhập link và token ở trang cài đặt (bước 5) của Chrome trên máy đó.
+
+Chạy: bấm nút **Check vé**, chọn số dòng mỗi lô (mặc định 50), bấm **Bắt đầu check**. Tiện ích lặp: lấy một lô dòng từ sheet → chạy lệnh trên session đang chọn (gộp trang MD) → gửi kết quả cho sheet ghi một lần → lô tiếp, đến khi hết dòng hoặc bấm **Dừng**. Trong lúc chạy, Giữ vé chờ / Đổi vé bị khóa. Web App gửi IG đầu mỗi lô nên PNR đang mở chưa lưu trên session đó sẽ bị bỏ.
+
+Dòng đang chạy được đánh dấu `PENDING|...` ở cột B; bấm Dừng hoặc lỗi session thì dòng chưa chạy được trả lại, còn nếu tắt trình duyệt giữa chừng thì sau 10 phút dòng tự mở lại.
 
 Test (cần Node.js): `node trace.test.js` (và các file `*.test.js` khác).
