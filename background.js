@@ -57,6 +57,9 @@ chrome.runtime.onMessage.addListener((message,sender,respond)=>{
   if(Object.hasOwn(sheetHandlers,message?.type))return sheet(message,sender,respond);
   if(!validSender(sender))return;
   if(message?.type==='open-options')chrome.runtime.openOptionsPage();
+  // Mật khẩu Altea chỉ trả cho unlock.js trên trang Altea, và chỉ khi nhân viên bật tự mở khóa.
+  if(message?.type==='unlock-password'){chrome.storage.local.get(['alteaPassword','autoUnlock']).then(({alteaPassword,autoUnlock})=>respond({password:autoUnlock===true&&typeof alteaPassword==='string'?alteaPassword:''}),()=>respond({password:''}));return true;}
+  if(message?.type==='unlock-status'){chrome.storage.local.get(['alteaPassword','autoUnlock']).then(({alteaPassword,autoUnlock})=>respond({saved:Boolean(alteaPassword),enabled:autoUnlock===true}),error=>respond({error:error.message}));return true;}
   // Sidebar chỉ được biết có key hay không và được xóa key; không bao giờ nhận giá trị key.
   if(message?.type==='agent-key-status'){chrome.storage.local.get('agentKey').then(({agentKey})=>respond({hasKey:typeof agentKey==='string'&&agentKey.length>0}),error=>respond({error:error.message}));return true;}
   if(message?.type==='sheet-config-status'){chrome.storage.local.get(['sheetUrl','sheetToken']).then(({sheetUrl,sheetToken})=>respond({configured:Boolean(sheetUrl&&sheetToken)}),error=>respond({error:error.message}));return true;}

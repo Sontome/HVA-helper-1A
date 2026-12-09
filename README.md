@@ -1,4 +1,4 @@
-# Tool Helper 1A — 0.15.0
+# Tool Helper 1A — 0.16.0
 
 ## Cập nhật
 
@@ -37,5 +37,13 @@ Mỗi máy nhân viên cần nhập link và token ở trang cài đặt (bướ
 Chạy: bấm nút **Check vé**, chọn số dòng mỗi lô (mặc định 50), bấm **Bắt đầu check**. Tiện ích lặp: lấy một lô dòng từ sheet → chạy lệnh trên session đang chọn (gộp trang MD) → gửi kết quả cho sheet ghi một lần → lô tiếp, đến khi hết dòng hoặc bấm **Dừng**. Trong lúc chạy, Giữ vé chờ / Đổi vé bị khóa. Web App gửi IG đầu mỗi lô nên PNR đang mở chưa lưu trên session đó sẽ bị bỏ.
 
 Dòng đang chạy được đánh dấu `PENDING|...` ở cột B; bấm Dừng hoặc lỗi session thì dòng chưa chạy được trả lại, còn nếu tắt trình duyệt giữa chừng thì sau 10 phút dòng tự mở lại.
+
+## Tự mở khóa Altea (0.16.0)
+
+⚙ → mở trang cài đặt (nút **Cài đặt key nhân viên** hoặc **Cài đặt Google Sheet**) → mục **Tự mở khóa Altea**: nhập mật khẩu Altea, tích **Bật tự mở khóa**, bấm Lưu.
+Khi Altea hiện màn hình yêu cầu nhập lại mật khẩu, tiện ích tự đóng thông báo, điền mật khẩu và bấm mở khóa. Điền sai 2 lần liên tiếp thì ngừng thử (tránh khóa tài khoản) và báo nhân viên nhập tay.
+Mật khẩu lưu không mã hóa trong Chrome của máy đó: chỉ bật trên máy cá nhân.
+
+Check vé gặp màn khóa: tạm dừng (tối đa 5 phút), mở khóa xong thì chạy lại lệnh vừa lỗi và chạy tiếp. Session bị out hẳn (về trang đăng nhập): dừng, dòng đã xong vẫn ghi, dòng chưa chạy được trả lại; đăng nhập lại rồi bấm Bắt đầu check để chạy tiếp.
 
 Test (cần Node.js): `node trace.test.js` (và các file `*.test.js` khác).

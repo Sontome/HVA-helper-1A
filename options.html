@@ -38,6 +38,18 @@ trong <i>Project Settings → Script properties</i> của Apps Script.</p>
 </form>
 <div class="row"><button id="sheet-ping" type="button" class="secondary">Thử kết nối</button><button id="sheet-remove" type="button" class="secondary">Xóa cài đặt sheet</button></div>
 <small id="sheet-status" role="status"></small>
+<hr>
+<h1>Tự mở khóa Altea</h1>
+<p>Khi Altea hiện màn hình yêu cầu nhập lại mật khẩu, tiện ích tự điền mật khẩu dưới đây và bấm mở khóa.
+Mật khẩu lưu <b>không mã hóa</b> trong Chrome của máy này (giống trình quản lý mật khẩu khi không đặt mật khẩu máy):
+chỉ dùng trên máy cá nhân, không dùng trên máy dùng chung. Nếu tự điền sai 2 lần liên tiếp, tiện ích ngừng thử để tránh khóa tài khoản.</p>
+<form id="unlock-form">
+  <label>Mật khẩu Altea<input id="unlock-password" type="password" autocomplete="new-password" spellcheck="false" placeholder="Để trống nếu giữ mật khẩu cũ"></label>
+  <label style="display:flex;gap:8px;align-items:center"><input id="unlock-enabled" type="checkbox" style="width:auto;margin:0"> Bật tự mở khóa</label>
+  <button type="submit">Lưu</button>
+</form>
+<button id="unlock-remove" type="button" class="secondary">Xóa mật khẩu khỏi máy này</button>
+<small id="unlock-status" role="status"></small>
 <script src="sheet-api.js"></script>
 <script src="options.js"></script>
 </body>

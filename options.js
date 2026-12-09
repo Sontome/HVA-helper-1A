@@ -45,3 +45,23 @@ $('sheet-ping').onclick=async()=>{
   }catch(error){sheetShow(error.message);}
 };
 $('sheet-remove').onclick=async()=>{await chrome.storage.local.remove(['sheetUrl','sheetToken']);$('sheet-url').value='';sheetShow('Đã xóa cài đặt sheet.');};
+
+// ---- Tự mở khóa Altea ----
+const unlockShow=text=>{$('unlock-status').textContent=text;};
+async function unlockRefresh(){
+  const {alteaPassword,autoUnlock}=await chrome.storage.local.get(['alteaPassword','autoUnlock']);
+  $('unlock-enabled').checked=autoUnlock===true;
+  unlockShow(alteaPassword?(autoUnlock===true?'Đã lưu mật khẩu · đang BẬT tự mở khóa.':'Đã lưu mật khẩu · đang TẮT tự mở khóa.'):'Chưa lưu mật khẩu.');
+}
+unlockRefresh();
+$('unlock-form').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const value=$('unlock-password').value;
+  const next={autoUnlock:$('unlock-enabled').checked};
+  if(value){if(value.length>128||/[\r\n]/.test(value)){unlockShow('Mật khẩu không hợp lệ.');return;}next.alteaPassword=value;}
+  else if(next.autoUnlock&&!(await chrome.storage.local.get('alteaPassword')).alteaPassword){unlockShow('Nhập mật khẩu trước khi bật tự mở khóa.');return;}
+  await chrome.storage.local.set(next);
+  $('unlock-password').value='';
+  await unlockRefresh();
+});
+$('unlock-remove').onclick=async()=>{await chrome.storage.local.remove(['alteaPassword','autoUnlock']);$('unlock-password').value='';await unlockRefresh();};

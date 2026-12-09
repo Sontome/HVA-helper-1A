@@ -180,13 +180,47 @@ async function refreshSheetStatus(){
 $('sheet-settings-open').onclick=()=>{chrome.runtime.sendMessage({type:'open-options'}).catch(()=>{});};
 function sheetProgress(text,error=false){$('sheet-progress').textContent=text;$('sheet-progress').classList.toggle('error',error);}
 function sheetLog(text){const pre=$('result');if(pre.textContent.length>200000)pre.textContent=pre.textContent.slice(-100000);log(text);}
+// Màn khóa "nhập lại mật khẩu" của Altea (unlock.js báo về). Check vé tạm dừng chờ mở khóa rồi chạy tiếp.
+const alteaLock={locked:false,lockedAt:0,changedAt:0,failed:''};
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+window.addEventListener('message',event=>{
+  const m=event.data;
+  if(event.origin!==location.origin||m?.channel!=='altea-unlock-v1'||m.from!=='unlock')return;
+  const now=Date.now();
+  if(m.type==='locked'){alteaLock.locked=true;alteaLock.lockedAt=alteaLock.changedAt=now;alteaLock.failed='';status('Altea yêu cầu nhập lại mật khẩu…');}
+  else if(m.type==='unlocked'){alteaLock.locked=false;alteaLock.changedAt=now;alteaLock.failed='';status('Altea đã mở khóa.');}
+  else if(m.type==='attempt')status('Đã tự điền mật khẩu Altea, đang chờ mở khóa…');
+  else if(m.type==='failed'){alteaLock.failed=String(m.detail||'Không tự mở khóa được.');status(alteaLock.failed);toast(alteaLock.failed,true);}
+});
+async function waitUnlocked(){
+  const deadline=Date.now()+5*60000;
+  while(alteaLock.locked){
+    if(Date.now()>deadline)throw new Error('Altea khóa màn hình quá 5 phút chưa mở được.');
+    sheetProgress(alteaLock.failed?`Tạm dừng: ${alteaLock.failed} Mở khóa xong sẽ tự chạy tiếp.`:'Tạm dừng: Altea yêu cầu nhập lại mật khẩu, đang tự mở khóa…',Boolean(alteaLock.failed));
+    if(sheetStop)throw new Error('Đã dừng trong lúc chờ mở khóa Altea.');
+    await pause(1000);
+  }
+}
 async function sheetRun(runSession,cmd){
-  if(session!==runSession)throw new Error('Session đã thay đổi trong lúc chạy.');
-  const payload=await rpc('command',{id:runSession,command:cmd});
-  const text=A.responseText(payload);
-  if(typeof text!=='string')throw new Error(`Lệnh ${cmd} không có phản hồi dạng text từ Altea.`);
-  sheetLog('> '+cmd+' · '+text.length+' ký tự');
-  return text;
+  for(let attempt=0;;attempt++){
+    await waitUnlocked();
+    if(session!==runSession)throw new Error('Session đã thay đổi trong lúc chạy.');
+    const started=Date.now();
+    try{
+      const payload=await rpc('command',{id:runSession,command:cmd});
+      const text=A.responseText(payload);
+      if(typeof text!=='string')throw new Error(`Lệnh ${cmd} không có phản hồi dạng text từ Altea.`);
+      // Màn khóa hiện ra trong lúc lệnh chạy: phản hồi có thể không đúng → chờ mở khóa rồi chạy lại một lần.
+      if(attempt===0&&alteaLock.lockedAt>=started-1000){sheetLog('Altea khóa trong lúc chạy '+cmd+', chạy lại sau khi mở khóa.');continue;}
+      sheetLog('> '+cmd+' · '+text.length+' ký tự');
+      return text;
+    }catch(error){
+      if(attempt>0)throw error;
+      await pause(2500);// cho unlock.js kịp thấy màn khóa
+      if(!alteaLock.locked&&Date.now()-alteaLock.changedAt>15000)throw error;
+      sheetLog('Lệnh '+cmd+' lỗi khi Altea khóa màn hình, chạy lại sau khi mở khóa.');
+    }
+  }
 }
 function sheetButtons(running){$('sheet-start').disabled=running;$('sheet-stop').disabled=!running;$('sheet-limit').disabled=running;}
 $('sheet-stop').onclick=()=>{if(!sheetRunning)return;sheetStop=true;$('sheet-stop').disabled=true;sheetProgress('Đang dừng sau dòng hiện tại…');};

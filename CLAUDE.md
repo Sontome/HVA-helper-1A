@@ -64,3 +64,13 @@
   chạy lệnh theo danh sách sheet gửi, không giới hạn loại lệnh (chỉ chặn lệnh rỗng/xuống dòng/quá dài);
   xử lý theo lô (mặc định 50 dòng) để tránh quá quota sheet.
 - Lỗi phía Altea/bridge giữa lô: gửi phần đã xong + `release` dòng chưa chạy, rồi dừng.
+
+## Tự mở khóa Altea (0.16.0)
+
+- `unlock.js` (isolated world, mọi frame): thấy `#eusermanagement_logout_lock_PASSWORD_id_input` hiện ra thì
+  xin mật khẩu từ background (`unlock-password`, chỉ trả khi `autoUnlock===true`), điền rồi bấm
+  `#eusermanagement_logout_lock_save_id`. Bấm `#uicAlertBox_ok` chỉ khi màn khóa có trong trang hoặc nội dung thông báo nói về khóa/phiên.
+  Sai 2 lần liên tiếp thì ngừng thử. Báo sidebar qua postMessage kênh `altea-unlock-v1` (locked/attempt/unlocked/failed), không gửi mật khẩu.
+- Mật khẩu: `chrome.storage.local.alteaPassword` + `autoUnlock`, nhập ở options. Không log, không gửi đi đâu.
+- Quyết định của người dùng (2026-12-09): session out thì Check vé dừng (không ghi lỗi vào sheet, trả dòng chưa chạy);
+  gặp màn khóa thì tạm dừng chờ mở khóa (tối đa 5 phút), chạy lại lệnh vừa lỗi một lần rồi chạy tiếp.
