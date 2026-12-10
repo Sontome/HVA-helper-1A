@@ -37,6 +37,6 @@ function client({getConfig,fetcher=(...args)=>fetch(...args),timeout=120000}){
     submit:(results,release)=>call('submit',{results,release})
   };
 }
-const api={client,checkUrl,checkToken,MAX_LIMIT:200};
+const api={client,checkUrl,checkToken,MAX_LIMIT:500};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else globalThis.ToolHelperSheetApi=api;
 })();

@@ -1,4 +1,4 @@
-# Tool Helper 1A — 0.16.0
+# Tool Helper 1A — 0.16.1
 
 ## Cập nhật
 
@@ -34,9 +34,9 @@ Cài một lần (người quản lý sheet):
 
 Mỗi máy nhân viên cần nhập link và token ở trang cài đặt (bước 5) của Chrome trên máy đó.
 
-Chạy: bấm nút **Check vé**, chọn số dòng mỗi lô (mặc định 50), bấm **Bắt đầu check**. Tiện ích lặp: lấy một lô dòng từ sheet → chạy lệnh trên session đang chọn (gộp trang MD) → gửi kết quả cho sheet ghi một lần → lô tiếp, đến khi hết dòng hoặc bấm **Dừng**. Trong lúc chạy, Giữ vé chờ / Đổi vé bị khóa. Web App gửi IG đầu mỗi lô nên PNR đang mở chưa lưu trên session đó sẽ bị bỏ.
+Chạy: bấm nút **Check vé**, chọn số dòng mỗi lô (mặc định 50, tối đa 500), bấm **Bắt đầu check**. Tiện ích lặp: lấy một lô dòng từ sheet → chạy lệnh trên session đang chọn (gộp trang MD) → gửi kết quả cho sheet ghi một lần → lô tiếp, đến khi hết dòng hoặc bấm **Dừng**. Trong lúc chạy, Giữ vé chờ / Đổi vé bị khóa. Web App gửi IG đầu mỗi lô nên PNR đang mở chưa lưu trên session đó sẽ bị bỏ.
 
-Dòng đang chạy được đánh dấu `PENDING|...` ở cột B; bấm Dừng hoặc lỗi session thì dòng chưa chạy được trả lại, còn nếu tắt trình duyệt giữa chừng thì sau 10 phút dòng tự mở lại.
+Dòng đang chạy được đánh dấu `PENDING|...` ở cột B; bấm Dừng hoặc lỗi session thì dòng chưa chạy được trả lại, còn nếu tắt trình duyệt giữa chừng thì sau 30 phút dòng tự mở lại.
 
 ## Tự mở khóa Altea (0.16.0)
 

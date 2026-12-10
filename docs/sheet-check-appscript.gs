@@ -22,8 +22,8 @@
 const SHEET_NAME = 'AutoCheckSốVéĐãBay';
 const START_ROW = 2;
 const WIDTH = 40;              // cột B..AO
-const MAX_LIMIT = 200;
-const CLAIM_MINUTES = 10;
+const MAX_LIMIT = 500;
+const CLAIM_MINUTES = 30;        // lô 500 dòng có thể chạy 10–15 phút
 const PENDING = 'PENDING|';
 const BEFORE = ['IG'];         // lệnh gửi đầu mỗi lô (như backend code1a). Để [] nếu không muốn IG.
 const MAX_CELL = 49000;

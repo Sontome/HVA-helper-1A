@@ -2,7 +2,7 @@
 'use strict';
 // Check vé theo Google Sheet: lấy lô lệnh từ Web App (Apps Script), chạy trên session Altea đang chọn,
 // gửi phản hồi thô về Web App để sheet tự parse và ghi. Logic thuần, không đụng luồng Giữ vé / Đổi vé.
-const MAX_JOBS=200,MAX_CMDS=20,MAX_CMD_LENGTH=300,MAX_PAGES=10,MAX_TEXT=45000;
+const MAX_JOBS=500,MAX_CMDS=20,MAX_CMD_LENGTH=300,MAX_PAGES=10,MAX_TEXT=45000;
 
 function cleanCommand(value,where){
   if(typeof value!=='string')throw new Error(`${where}: lệnh phải là chuỗi.`);
